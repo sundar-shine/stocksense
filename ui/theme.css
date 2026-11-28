@@ -248,3 +248,8 @@ html body [data-testid=stSidebar] .st-key-rm_zone:has([data-testid=stAlert]),htm
 /* ---- Overview picture: as tall as its content, so the settings tab sits right under the tiles ---- */
 iframe[srcdoc*='const PG="overview"']{aspect-ratio:1560/1016 !important;height:auto !important;min-height:0 !important;max-height:1030px !important;width:100% !important}
 div:has(> iframe[srcdoc*='const PG="overview"']),[data-testid=stElementContainer]:has(iframe[srcdoc*='const PG="overview"']),[data-testid=element-container]:has(iframe[srcdoc*='const PG="overview"']){height:auto !important;min-height:0 !important}
+
+/* ---- Hosted app: hide Streamlit's corner badges and the owner profile picture (bottom right) ---- */
+[class*="viewerBadge"],[class*="ViewerBadge"],[data-testid="appCreatorAvatar"],[data-testid="stAppViewerBadge"],
+[class*="profileContainer"],[class*="profilePreview"],a[href*="streamlit.io/cloud"],a[href*="share.streamlit.io/user"],
+iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:none !important;visibility:hidden !important}
