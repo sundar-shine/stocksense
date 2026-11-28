@@ -1,0 +1,70 @@
+{
+ "value": [
+  {
+   "id": "1",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-01",
+    "StoreCode": "S001",
+    "ItemCode": "P002",
+    "Quantity": 30,
+    "UnitPrice": 165
+   }
+  },
+  {
+   "id": "2",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-01",
+    "StoreCode": "S002",
+    "ItemCode": "P002",
+    "Quantity": 22,
+    "UnitPrice": 165
+   }
+  },
+  {
+   "id": "3",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-01",
+    "StoreCode": "S003",
+    "ItemCode": "P002",
+    "Quantity": 18,
+    "UnitPrice": 165
+   }
+  },
+  {
+   "id": "4",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-02",
+    "StoreCode": "S001",
+    "ItemCode": "P002",
+    "Quantity": 25,
+    "UnitPrice": 165
+   }
+  },
+  {
+   "id": "5",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-02",
+    "StoreCode": "S002",
+    "ItemCode": "P002",
+    "Quantity": 20,
+    "UnitPrice": 165
+   }
+  },
+  {
+   "id": "6",
+   "lastModifiedDateTime": "2026-11-01T09:00:00Z",
+   "fields": {
+    "SaleDate": "2026-11-02",
+    "StoreCode": "S003",
+    "ItemCode": "P002",
+    "Quantity": 15,
+    "UnitPrice": 165
+   }
+  }
+ ]
+}

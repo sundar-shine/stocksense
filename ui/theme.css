@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+:root{--ink:#14110f;--paper:#f4efe4;--card:#fffdf8;--mu:#7a746a;--ln:rgba(20,17,15,.10);--lime:#d4f55a;--peach:#ffc29a;--lilac:#d2c4ff;--sky:#aadcff;--coral:#ff6b4a;--mint:#7fe3b4;--sh:0 1px 2px rgba(20,17,15,.04),0 14px 30px -16px rgba(20,17,15,.18)}
+html,body,[class*="css"],.stApp{font-family:'Inter',system-ui,sans-serif !important;color:var(--ink)}
+.stApp{background:var(--paper)}
+header[data-testid=stHeader]{background:transparent}
+.block-container{padding-top:1.4rem;padding-bottom:1rem;max-width:1440px}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif !important;font-weight:700 !important;letter-spacing:-.03em !important;color:var(--ink)}
+h1{font-size:2.2rem !important}
+/* sidebar : black rounded */
+[data-testid=stSidebar]{background:var(--ink);border-right:0}
+[data-testid=stSidebar]>div:first-child{padding-top:.6rem}
+[data-testid=stSidebar] *{color:#e9e4d8 !important}
+.brand{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.brand .lg{width:48px;height:48px;border-radius:16px;background:var(--lime);display:grid;place-items:center}
+.brand .lg svg{width:30px;height:30px}
+.brand b{font-family:'Poppins',sans-serif;font-size:1.3rem;display:block;line-height:1.1;letter-spacing:-.02em;color:#fff !important}
+.brand small{color:#b9b2a6 !important;font-size:.76rem}
+[data-testid=stSidebar] [data-testid=stCaptionContainer]{background:rgba(255,255,255,.07);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+[data-testid=stSidebar] [role=radiogroup]{gap:6px}
+[data-testid=stSidebar] [role=radiogroup] label{padding:12px 16px;border-radius:18px;transition:.25s;cursor:pointer;width:100%}
+[data-testid=stSidebar] [role=radiogroup] label>div:first-child{display:none}
+[data-testid=stSidebar] [role=radiogroup] label:hover{background:rgba(255,255,255,.08);transform:translateX(4px)}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked){background:var(--lime)}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked) *{color:var(--ink) !important;font-weight:700}
+[data-testid=stSidebar] button{background:rgba(255,255,255,.08) !important;border:1.5px dashed rgba(255,255,255,.25) !important;border-radius:16px !important}
+/* KPI cards : pastel bento */
+[data-testid=stMetric]{background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:18px 22px;box-shadow:var(--sh);transition:.3s;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+[data-testid=stMetric]:hover{transform:translateY(-5px);box-shadow:0 24px 40px -18px rgba(20,17,15,.28)}
+[data-testid=stColumn]:nth-child(4n+1) [data-testid=stMetric]{background:var(--lime);border-color:transparent}
+[data-testid=stColumn]:nth-child(4n+2) [data-testid=stMetric]{background:var(--peach);border-color:transparent}
+[data-testid=stColumn]:nth-child(4n+3) [data-testid=stMetric]{background:var(--lilac);border-color:transparent}
+[data-testid=stColumn]:nth-child(4n+4) [data-testid=stMetric]{background:var(--sky);border-color:transparent}
+[data-testid=stMetricLabel]{color:rgba(20,17,15,.65) !important;font-weight:600;font-size:.88rem}
+[data-testid=stMetricValue]{font-family:'Poppins',sans-serif;font-size:2rem !important;font-weight:700 !important;letter-spacing:-.04em;color:var(--ink)}
+[data-testid=stMetricValue] div{overflow:visible !important;text-overflow:clip !important}
+[data-testid=stMetricDelta]{background:rgba(20,17,15,.9);color:#fff !important;border-radius:10px;padding:2px 10px;width:fit-content;font-weight:700;font-size:.78rem}
+[data-testid=stMetricDelta] *{color:#fff !important}
+[data-testid=stMetricDelta] svg{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:34px;padding:30px 36px;margin:6px 0 20px;box-shadow:var(--sh);animation:rise .6s both}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:var(--lime);right:-80px;top:-130px;opacity:.95;animation:drift 9s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--coral);right:150px;bottom:-70px;animation:drift 7s ease-in-out infinite alternate-reverse}
+.hero h2{color:#fff !important;font-size:1.9rem !important;margin:0 0 8px;max-width:680px;position:relative;z-index:1;line-height:1.2}
+.hero h2 b{background:var(--lime);color:var(--ink);border-radius:12px;padding:0 11px}
+.hero p{margin:0;color:#d9d3c6;position:relative;z-index:1;font-size:1rem}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+/* buttons, tabs, inputs */
+.stButton>button,.stDownloadButton>button{border-radius:18px;font-weight:700;border:1px solid var(--ln);background:var(--card);color:var(--ink);transition:.25s;box-shadow:var(--sh);padding:.55rem 1.2rem}
+.stButton>button:hover,.stDownloadButton>button:hover{transform:translateY(-2px);background:var(--lime);border-color:var(--ink);color:var(--ink)}
+.stButton>button[kind=primary]{background:var(--ink);border:0;color:#fff}
+.stButton>button[kind=primary]:hover{background:var(--coral);color:#fff}
+[data-baseweb=tab-list]{gap:8px}
+[data-baseweb=tab]{border-radius:16px;background:var(--card);border:1px solid var(--ln);padding:9px 18px;font-weight:700;color:var(--mu)}
+[data-baseweb=tab][aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-baseweb=tab-highlight],[data-baseweb=tab-border]{display:none}
+[data-baseweb=select]>div{border-radius:18px;border-color:var(--ln);background:var(--card);box-shadow:var(--sh)}
+[data-testid=stDataFrame]{border:1px solid var(--ln);border-radius:24px;overflow:hidden;box-shadow:var(--sh);background:var(--card)}
+[data-testid=stAlert]{border-radius:20px}
+[data-testid=stExpander]{border:1px solid var(--ln);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+[data-testid=stVegaLiteChart],[data-testid=stArrowVegaLiteChart]{background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:16px;box-shadow:var(--sh)}
+/* chat */
+[data-testid=stChatMessage]{background:var(--card);border:1px solid var(--ln);border-radius:24px;box-shadow:var(--sh);padding:14px 18px;animation:rise .45s both}
+[data-testid=stChatMessage]:has([data-testid=stChatMessageAvatarUser]){background:var(--ink)}
+[data-testid=stChatMessage]:has([data-testid=stChatMessageAvatarUser]) *{color:#fff !important}
+[data-testid=stChatInput]{border-radius:22px;box-shadow:var(--sh)}
+/* top navigation (main area radio) */
+[data-testid=stMain] [data-testid=stRadio] [role=radiogroup]{gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:8px;box-shadow:var(--sh);margin-bottom:16px;flex-wrap:wrap}
+[data-testid=stMain] [data-testid=stRadio] label{padding:10px 22px;border-radius:18px;transition:.25s;cursor:pointer;margin:0}
+[data-testid=stMain] [data-testid=stRadio] label>div:first-child{display:none}
+[data-testid=stMain] [data-testid=stRadio] label p{font-weight:700;color:var(--mu)}
+[data-testid=stMain] [data-testid=stRadio] label:hover{background:#f1ecdf;transform:translateY(-2px)}
+[data-testid=stMain] [data-testid=stRadio] label:has(input:checked){background:var(--lime)}
+[data-testid=stMain] [data-testid=stRadio] label:has(input:checked) p{color:var(--ink)}
+/* more colour, like the video */
+h1{display:inline-block;background:linear-gradient(transparent 64%,var(--lime) 64%);padding:0 6px}
+[data-testid=stAlert]{border:0}
+[data-testid=stAlert]:has([data-testid=stAlertContentInfo]){background:var(--sky)}
+[data-testid=stAlert]:has([data-testid=stAlertContentWarning]){background:var(--peach)}
+[data-testid=stAlert]:has([data-testid=stAlertContentSuccess]){background:#c9f5df}
+[data-testid=stAlert]:has([data-testid=stAlertContentError]){background:#ffd0c7}
+[data-testid=stAlert] *{color:var(--ink) !important}
+[data-testid=stMain] [data-testid=stRadio] label:nth-child(2):hover{background:var(--peach)}
+[data-testid=stMain] [data-testid=stRadio] label:nth-child(3):hover{background:var(--lilac)}
+[data-testid=stMain] [data-testid=stRadio] label:nth-child(4):hover{background:var(--sky)}
+[data-testid=stMain] [data-testid=stRadio] label:nth-child(5):hover{background:#c9f5df}
+[data-testid=stDivider],hr{border-color:var(--ln) !important}
+[data-testid=stTextInput] input{border-radius:18px;background:var(--card)}
+/* welcome / upload screen (compact) */
+.lp{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin:0 0 14px}
+.lp-hero{background:#d4f55a;border-radius:28px;padding:22px 28px;position:relative;overflow:hidden;animation:rise .6s both}
+.lp-hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#ffc29a;right:-40px;bottom:-70px}
+.lp-mark{width:42px;height:42px;border-radius:14px;background:#14110f;display:grid;place-items:center;margin-bottom:10px}
+.lp-mark svg{width:28px;height:28px}
+.lp-eb{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.lp-hero h1{font-family:Poppins,Inter,sans-serif !important;font-size:1.55rem !important;line-height:1.15 !important;letter-spacing:-.03em !important;margin:6px 0 8px !important;background:none !important;padding:0 !important;display:block !important}
+.lp-hero p{font-size:.92rem;max-width:520px;margin:0;color:rgba(20,17,15,.78);line-height:1.4}
+.lp-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.lp-chips span{background:#14110f;color:#fff;border-radius:30px;padding:5px 12px;font:600 12px Inter,sans-serif}
+.lp-steps{background:#14110f;color:#fff;border-radius:28px;padding:18px 22px;animation:rise .6s .1s both}
+.lp-steps h3{color:#fff !important;font-size:1.05rem !important;margin:0 0 6px !important}
+.lp-st{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:16px;padding:8px 12px;margin-top:7px}
+.lp-st i{width:30px;height:30px;border-radius:10px;background:#d4f55a;color:#14110f;display:grid;place-items:center;font:700 14px Poppins,sans-serif;font-style:normal;flex:none}
+.lp-st b{display:block;font:600 14px Inter,sans-serif;line-height:1.2}.lp-st small{color:#b9b2a6;font-size:12px;line-height:1.2;display:block}
+[data-testid=stFileUploaderDropzone]{border:2.5px dashed #14110f !important;border-radius:30px !important;background:#fffdf8 !important;padding:18px !important;transition:.25s}
+[data-testid=stFileUploaderDropzone]:hover{background:#eef9c4 !important}
+[data-testid=stFileUploader] label p{font-weight:700}
+
+/* compact welcome page: everything visible without scrolling */
+.lp{gap:12px;margin:-6px 0 8px}
+.lp-hero{padding:16px 24px;border-radius:24px}
+.lp-hero:after{width:110px;height:110px;right:-30px;bottom:-55px}
+.lp-mark{display:none}
+.lp-hero h1{font-size:1.3rem !important;margin:4px 0 6px !important}
+.lp-hero p{font-size:.85rem}
+.lp-chips{margin-top:10px;gap:6px}.lp-chips span{padding:4px 11px;font-size:11.5px}
+.lp-steps{padding:14px 18px;border-radius:24px}
+.lp-steps h3{font-size:.95rem !important;margin:0 0 2px !important}
+.lp-st{padding:6px 10px;margin-top:6px;border-radius:14px}.lp-st i{width:26px;height:26px;font-size:13px;border-radius:9px}
+.lp-st b{font-size:13px}.lp-st small{font-size:11px}
+[data-testid=stFileUploaderDropzone]{padding:10px 18px !important;border-radius:22px !important}
+
+/* sidebar: Option D (banner edge to edge, rows aligned) */
+[data-testid=stSidebar]{background:#14110f !important}
+[data-testid=stSidebarHeader]{position:absolute !important;top:6px;right:6px;z-index:20;height:auto !important;min-height:0 !important;padding:0 !important;margin:0 !important;background:transparent !important}
+[data-testid=stSidebarContent],[data-testid=stSidebarUserContent]{padding:0 !important}
+[data-testid=stSidebarUserContent]{padding-bottom:24px !important}
+[data-testid=stSidebarUserContent] [data-testid=stVerticalBlock]{gap:0 !important}
+/* every normal item gets 24px side space ... */
+[data-testid=stSidebarUserContent] [data-testid=stElementContainer]:not(:has(.ss-banner)),[data-testid=stSidebarUserContent] [data-testid=element-container]:not(:has(.ss-banner)){padding:0 24px !important;width:100% !important}
+/* ... but the banner touches both edges and the top */
+[data-testid=stSidebarUserContent] [data-testid=stElementContainer]:has(.ss-banner),[data-testid=stSidebarUserContent] [data-testid=element-container]:has(.ss-banner),[data-testid=stSidebarUserContent] [data-testid=stElementContainer]:has(.ss-banner) *,[data-testid=stSidebarUserContent] [data-testid=element-container]:has(.ss-banner) *{padding:0 !important;margin:0 !important;max-width:none !important}
+[data-testid=stSidebarUserContent] [data-testid=stElementContainer]:has(.ss-banner),[data-testid=stSidebarUserContent] [data-testid=element-container]:has(.ss-banner){width:100% !important}
+.ss-banner{position:relative;width:100%;height:230px;background-size:cover !important;background-position:center 40% !important;overflow:hidden}
+.ss-bshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,0) 35%,#14110f)}
+.ss-bbrand{position:absolute;left:24px;bottom:12px;display:flex;gap:12px;align-items:center}
+.ss-bbrand .lg{width:48px;height:48px;border-radius:15px;background:#d4f55a;display:grid;place-items:center}.ss-bbrand .lg svg{width:31px;height:31px}
+.ss-bbrand b{display:block;font:700 24px Poppins,sans-serif;color:#fff !important;letter-spacing:-.02em;line-height:1.15}
+.ss-bbrand small{display:block;color:#d8d2c4 !important;font-size:12.5px}
+.ss-lb{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8f887b !important;margin:22px 0 12px}
+.ss-file{border-radius:22px;padding:16px;background:rgba(255,255,255,.07)}
+.ss-top{display:flex;gap:12px;align-items:center}.ss-top b{font:600 15px Inter,sans-serif;overflow-wrap:anywhere;line-height:1.3;min-width:0}
+.ss-xls{width:44px;height:44px;border-radius:14px;background:#d4f55a;display:grid;place-items:center;flex:none;font:700 12px Inter,sans-serif}
+.ss-xls,.ss-xls *{color:#14110f !important}
+.ss-note{margin-top:12px;font-size:13px;color:#b9b2a6 !important;line-height:1.55}
+.ss-ok{display:flex;gap:8px;align-items:center;margin-top:10px;font:600 13px Inter,sans-serif;color:#b6e86a !important}
+.ss-ok i{width:8px;height:8px;border-radius:50%;background:#b6e86a;box-shadow:0 0 10px #b6e86a}
+.ss-none{display:flex;gap:14px;align-items:center;background:transparent;border:2px dashed rgba(255,255,255,.22)}
+.ss-none b{display:block;font:600 16px Inter,sans-serif}.ss-none small{color:#b9b2a6 !important;font-size:13px}
+/* both option rows: same box */
+.ss-row{margin-top:10px !important}
+[data-testid=stSidebar] [data-testid=stElementContainer]:has([data-testid=stToggle]){margin-top:0 !important}
+.ss-soon{background:rgba(255,255,255,.14);border-radius:20px;padding:3px 10px;font:700 11px Inter,sans-serif}
+[data-testid=stSidebar] .stButton{margin-top:12px}
+[data-testid=stSidebar] [data-testid=stAlert]{margin-top:12px}
+[data-testid=stSidebar] .st-key-remove_btn button{background:transparent !important;border:1.5px solid #ff6b4a !important;color:#ff8a70 !important;width:100%}
+[data-testid=stSidebar] .st-key-remove_btn button *{color:#ff8a70 !important}
+
+/* ---- round 3 fixes ---- */
+[data-testid=stSidebar],[data-testid=stSidebarContent]{overflow-x:hidden !important}
+/* banner: break out of the 12px parent padding on both sides */
+html body [data-testid=stSidebar] [data-testid=stElementContainer] .ss-banner,html body [data-testid=stSidebar] [data-testid=element-container] .ss-banner{margin-left:-14px !important;margin-right:-14px !important;width:calc(100% + 28px) !important}
+html body [data-testid=stSidebar] .ss-bbrand{left:38px}
+/* labels: use padding (Streamlit squashes margins inside markdown) */
+html body [data-testid=stSidebar] .ss-lb{display:block;margin:0 !important;padding:26px 0 14px !important;line-height:1}
+/* file card: extra room below */
+html body [data-testid=stSidebar] .ss-file{margin-bottom:4px}
+/* toggle row: text left, switch right, same look as Multiple files */
+html body [data-testid=stSidebar] .ss-row{font-size:15px !important;font-weight:500 !important;margin-top:12px !important;height:48px !important}
+html body [data-testid=stSidebar] .ss-row *{font-size:inherit}
+html body [data-testid=stSidebar] .ss-row .ss-soon{font-size:11px !important}
+
+/* ---- round 4: gap under the labels (Streamlit pulls the next block up ~16px) ---- */
+html body [data-testid=stSidebar] .ss-lb{padding:26px 0 32px !important}
+html body [data-testid=stSidebar] [data-testid=stElementContainer]:has(.ss-lb),html body [data-testid=stSidebar] [data-testid=element-container]:has(.ss-lb){margin-bottom:0 !important}
+
+/* ---- round 5: Remove button pinned to the bottom of the sidebar ---- */
+html body [data-testid=stSidebarUserContent]{min-height:100vh;display:flex !important;flex-direction:column}
+html body [data-testid=stSidebarUserContent] > [data-testid=stVerticalBlock]{flex:1 1 auto;min-height:100%}
+html body [data-testid=stSidebar] .st-key-rm_zone,html body [data-testid=stSidebar] [data-testid=stElementContainer]:has(> .st-key-rm_zone),html body [data-testid=stSidebar] [data-testid=stLayoutWrapper]:has(> .st-key-rm_zone){margin-top:auto !important;padding-top:28px !important;padding-bottom:28px !important}
+
+/* ---- round 6: Classic table view -> text on the left, switch on the right ---- */
+
+/* ---- round 7: flip the toggle row (text left, switch right) without knowing the inner structure ---- */
+
+/* ---- round 8: Classic table view = a pill made from 2 Streamlit columns (text left, switch right) ---- */
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]){box-sizing:border-box;margin:0 24px !important;width:calc(100% - 48px) !important;height:48px;min-height:48px;background:rgba(255,255,255,.07);border-radius:16px;padding:0 16px !important;flex-wrap:nowrap !important;align-items:center !important;gap:8px !important}
+html body [data-testid=stSidebar] [data-testid=stElementContainer]:has(> [data-testid=stHorizontalBlock] [data-testid=stToggle]),html body [data-testid=stSidebar] [data-testid=stLayoutWrapper]:has(> [data-testid=stHorizontalBlock] [data-testid=stToggle]){padding:0 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]) > [data-testid=stColumn],html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]) > div{min-width:0 !important;padding:0 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]) [data-testid=stElementContainer]{padding:0 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]) > :last-child [data-testid=stElementContainer],html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has([data-testid=stToggle]) > :last-child [data-testid=stToggle]{display:flex !important;justify-content:flex-end !important}
+.ss-ctext{font:500 15px Inter,sans-serif !important;color:#f4efe4 !important;line-height:48px}
+
+/* ---- round 9: option rows WITHOUT boxes; both rows identical (text left, control right) ---- */
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])){box-sizing:border-box;margin:0 24px !important;width:calc(100% - 48px) !important;height:48px;min-height:48px;background:transparent !important;border-radius:0;padding:0 !important;flex-wrap:nowrap !important;align-items:center !important;gap:8px !important}
+html body [data-testid=stSidebar] :is([data-testid=stElementContainer],[data-testid=stLayoutWrapper]):has(> [data-testid=stHorizontalBlock]){padding:0 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) :is([data-testid=stElementContainer],[data-testid=element-container]){padding:0 !important;width:100% !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) > :last-child :is([data-testid=stElementContainer],[data-testid=stToggle],[data-testid=stCheckbox]){display:flex !important;justify-content:flex-end !important}
+html body [data-testid=stSidebar] .ss-row{box-sizing:border-box;display:flex !important;justify-content:space-between;align-items:center;height:48px !important;margin:0 !important;padding:0 !important;background:transparent !important;border-radius:0;font:500 15px Inter,sans-serif !important;color:#f4efe4 !important}
+html body [data-testid=stSidebar] .ss-ctext{font:500 15px Inter,sans-serif !important;color:#f4efe4 !important;line-height:48px;margin:0 !important;padding:0 !important}
+
+/* ---- round 10: BOX back on both rows (text left, control right) ---- */
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])){background:rgba(255,255,255,.07) !important;border-radius:16px !important;padding:0 16px !important;margin:0 24px !important;width:calc(100% - 48px) !important;height:48px;min-height:48px}
+html body [data-testid=stSidebar] .ss-row{background:rgba(255,255,255,.07) !important;border-radius:16px !important;padding:0 16px !important;margin:12px 24px 0 !important;box-sizing:border-box;width:calc(100% - 48px) !important}
+
+/* ---- round 11: equal boxes + text centered ---- */
+/* Multiple files: the sidebar already adds 24px each side, so no extra margin (it was doubling) */
+html body [data-testid=stSidebar] .ss-row{margin:12px 0 0 !important;width:100% !important;height:48px !important;min-height:48px !important}
+/* Classic row: fixed 48px, everything inside vertically centered */
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])){height:48px !important;min-height:48px !important;max-height:48px !important;align-items:center !important;overflow:visible}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) > *{display:flex !important;align-items:center !important;height:48px !important;min-height:0 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) [data-testid=stVerticalBlock]{gap:0 !important;width:100%;justify-content:center}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) :is([data-testid=stMarkdown],[data-testid=stMarkdownContainer],p){margin:0 !important;padding:0 !important}
+html body [data-testid=stSidebar] .ss-ctext{display:flex;align-items:center;height:48px;line-height:1 !important}
+html body [data-testid=stSidebar] [data-testid=stHorizontalBlock]:has(:is([data-testid=stToggle],[data-testid=stCheckbox])) :is([data-testid=stToggle],[data-testid=stCheckbox]){margin:0 !important;min-height:0 !important}
+
+
+/* ---- sage green theme (same colours as the welcome page) ---- */
+:root{--ink:#1f3a2d;--paper:#e6ece0;--card:#f6f9f1;--mu:#6b7d70;--ln:rgba(31,58,45,.12);--lime:#b9d98a;--peach:#ecdcb0;--lilac:#d3d1e6;--sky:#bcd9d0;--coral:#e0684c;--mint:#a8d9b8;--sh:0 1px 2px rgba(31,58,45,.05),0 14px 30px -16px rgba(31,58,45,.22)}
+.stApp{background:#e6ece0 !important}
+html body [data-testid=stSidebar]{background:#2f4a3c !important}
+html body [data-testid=stSidebar] *{color:#e9efe6 !important}
+.ss-bshade{background:linear-gradient(180deg,rgba(47,74,60,0) 35%,#2f4a3c) !important}
+.ss-bbrand .lg,.ss-xls{background:#b9d98a !important}
+.ss-xls,.ss-xls *{color:#1f3a2d !important}
+.ss-file{background:rgba(255,255,255,.09) !important}
+.ss-lb{color:#a9bfae !important}
+.ss-note,.ss-none small,.ss-bbrand small{color:#c4d4c8 !important}
+.ss-ok{color:#c3dd9b !important}.ss-ok i{background:#c3dd9b !important;box-shadow:0 0 10px #c3dd9b !important}
+.ss-none{border-color:rgba(255,255,255,.28) !important}
+html body [data-testid=stSidebar] .st-key-remove_btn button{border-color:#e0684c !important}
+html body [data-testid=stSidebar] .st-key-remove_btn button,html body [data-testid=stSidebar] .st-key-remove_btn button *{color:#ffb59f !important}
+.stButton>button[kind=primary]{background:#1f3a2d !important}
+[data-baseweb=tab][aria-selected=true]{background:#1f3a2d !important}
+
+/* ---- sidebar fixes: banner edge to edge (no scrollbar gap) + readable remove confirmation ---- */
+[data-testid=stSidebar],[data-testid=stSidebarContent],[data-testid=stSidebarUserContent]{scrollbar-width:none !important;-ms-overflow-style:none !important}
+[data-testid=stSidebar]::-webkit-scrollbar,[data-testid=stSidebarContent]::-webkit-scrollbar,[data-testid=stSidebarUserContent]::-webkit-scrollbar{display:none !important;width:0 !important}
+html body [data-testid=stSidebar] .ss-banner{height:clamp(170px,23vh,230px) !important}
+html body [data-testid=stSidebar] [data-testid=stAlert]{background:#ecdcb0 !important;border:0 !important;border-radius:16px !important;margin-top:0 !important}
+html body [data-testid=stSidebar] [data-testid=stAlert] *{color:#1f3a2d !important;font-weight:600 !important}
+html body [data-testid=stSidebar] .st-key-rm_zone button[kind=primary]{background:#e0684c !important;border:0 !important}
+html body [data-testid=stSidebar] .st-key-rm_zone button[kind=primary],html body [data-testid=stSidebar] .st-key-rm_zone button[kind=primary] *{color:#fff !important}
+html body [data-testid=stSidebar] .st-key-rm_zone button[kind=secondary]{background:transparent !important;border:1.5px solid #c4d4c8 !important}
+html body [data-testid=stSidebar] .st-key-rm_zone button[kind=secondary],html body [data-testid=stSidebar] .st-key-rm_zone button[kind=secondary] *{color:#e9efe6 !important}
+html body [data-testid=stSidebar] .st-key-rm_zone:has([data-testid=stAlert]),html body [data-testid=stSidebar] [data-testid=stElementContainer]:has(> .st-key-rm_zone):has([data-testid=stAlert]),html body [data-testid=stSidebar] [data-testid=stLayoutWrapper]:has(> .st-key-rm_zone):has([data-testid=stAlert]){padding-top:12px !important;padding-bottom:18px !important}
+
+/* ---- Overview picture: as tall as its content, so the settings tab sits right under the tiles ---- */
+iframe[srcdoc*='const PG="overview"']{aspect-ratio:1560/1016 !important;height:auto !important;min-height:0 !important;max-height:1030px !important;width:100% !important}
+div:has(> iframe[srcdoc*='const PG="overview"']),[data-testid=stElementContainer]:has(iframe[srcdoc*='const PG="overview"']),[data-testid=element-container]:has(iframe[srcdoc*='const PG="overview"']){height:auto !important;min-height:0 !important}

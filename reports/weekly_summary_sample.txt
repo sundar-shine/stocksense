@@ -1,0 +1,28 @@
+WEEKLY BUSINESS SUMMARY: 2026-10-25 to 2026-10-31
+Status: DRAFT - needs approval before sending
+
+1. Headline
+   Revenue ₹679,125 (+0.5% vs previous week), 5,577 units (-0.4%).
+
+2. Stores
+   - Chennai Central: ₹319,125 (+8.4%)
+   - Coimbatore RS Puram: ₹188,265 (+5.0%)
+   - Madurai Main: ₹171,735 (-14.9%)
+
+3. Top products this week
+   - Basmati Rice 5kg: ₹188,760
+   - Sunflower Oil 1L: ₹117,150
+   - Filter Coffee 500g: ₹88,450
+
+4. Exceptions: 11 open (9 high priority)
+   - Basmati Rice 5kg at Chennai Central: 2.0 days of stock left, but supplier lead time is 5 days. Reorder now.
+   - Tea Powder 250g at Chennai Central: 4.1 days of stock left, but supplier lead time is 6 days. Reorder now.
+   - Pooja Lamp Oil 1L at Chennai Central: 1.3 days of stock left, but supplier lead time is 10 days. Reorder now.
+   - Filter Coffee 500g at Madurai Main: 6.3 days of stock left, but supplier lead time is 7 days. Reorder now.
+   - Dishwash Bar at Madurai Main: 2.3 days of stock left, but supplier lead time is 5 days. Reorder now.
+   - ... and 4 more (see Alerts page)
+
+5. Outlook
+   Next 28 days: about 22,100 units expected (model: holt_winters). This is an estimate; see the Forecast page for ranges and error history.
+
+Prepared automatically from the stored data. Reviewer: please check before sending.

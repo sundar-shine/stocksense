@@ -1,0 +1,24 @@
+EXCEPTION DIGEST - data up to 2026-10-31
+Data period used: 2025-11-01 to 2026-10-31
+Status: DRAFT - needs approval before sending
+
+Summary: 9 high, 1 medium, 1 low
+
+HIGH (9)
+  - [LOW_STOCK] Basmati Rice 5kg at Chennai Central: 2.0 days of stock left, but supplier lead time is 5 days. Reorder now.
+  - [LOW_STOCK] Tea Powder 250g at Chennai Central: 4.1 days of stock left, but supplier lead time is 6 days. Reorder now.
+  - [LOW_STOCK] Pooja Lamp Oil 1L at Chennai Central: 1.3 days of stock left, but supplier lead time is 10 days. Reorder now.
+  - [LOW_STOCK] Filter Coffee 500g at Madurai Main: 6.3 days of stock left, but supplier lead time is 7 days. Reorder now.
+  - [LOW_STOCK] Dishwash Bar at Madurai Main: 2.3 days of stock left, but supplier lead time is 5 days. Reorder now.
+  - [LOW_STOCK] Basmati Rice 5kg at Coimbatore RS Puram: 1.7 days of stock left, but supplier lead time is 5 days. Reorder now.
+  - [LOW_STOCK] Sunflower Oil 1L at Coimbatore RS Puram: 2.1 days of stock left, but supplier lead time is 4 days. Reorder now.
+  - [LOW_STOCK] Filter Coffee 500g at Coimbatore RS Puram: 1.7 days of stock left, but supplier lead time is 7 days. Reorder now.
+  - [OUT_OF_STOCK] Detergent Powder 1kg is out of stock at Coimbatore RS Puram.
+
+MEDIUM (1)
+  - [SALES_DROP] Basmati Rice 5kg sales at Madurai Main fell 77% (last 7 days vs previous 28). Check stock, price or display.
+
+LOW (1)
+  - [SALES_SPIKE] Unusual spike: Filter Coffee 500g sold 25 units at Coimbatore RS Puram on 2026-10-31.
+
+Every number above comes from the stored sales/inventory tables; see the alert evidence in the app.

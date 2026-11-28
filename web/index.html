@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales &amp; Stock Assistant</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">Sales &amp; Stock<small>Assistant</small></div>
+    <div class="dscard" id="dscard">No file loaded</div>
+    <button class="nav on" data-p="overview">Overview</button>
+    <button class="nav" data-p="products">Products</button>
+    <button class="nav" data-p="ask">Ask the assistant</button>
+    <button class="nav" data-p="upload">Upload new file</button>
+    <button class="nav off" disabled title="Planned for later">Multiple files — coming later</button>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="drawer-bg" id="dbg"></div><aside class="drawer" id="drawer"></aside>
+<div class="tip" id="tip"></div>
+<script src="/app.js"></script>
+</body></html>

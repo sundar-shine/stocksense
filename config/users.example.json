@@ -1,0 +1,7 @@
+[
+  {"username": "admin", "role": "admin", "display_name": "System Admin"},
+  {"username": "ops_manager", "role": "manager", "display_name": "Operations Manager"},
+  {"username": "analyst", "role": "analyst", "display_name": "Business Analyst"},
+  {"username": "chennai_sm", "role": "store_manager", "stores": ["S001"], "display_name": "Chennai Store Manager"},
+  {"username": "madurai_sm", "role": "store_manager", "stores": ["S002"], "display_name": "Madurai Store Manager"}
+]
