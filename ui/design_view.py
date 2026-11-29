@@ -74,9 +74,9 @@ def show(page, data, height=None):
         if height is None:   # Overview is shorter than the other pages, so its picture is shorter too (no big empty gap before the settings tab)
             height = 660 if page == "overview" else 1030
         phone = _is_phone()
-        if phone:   # phone: a normal-height window, the page scrolls inside it
-            height = 760
-        components.html(html_for(page, data), height=height, scrolling=phone)
+        if phone:   # phone: the picture sets its own height (no scrolling box inside the page); this is only the starting height
+            height = 1800
+        components.html(html_for(page, data), height=height, scrolling=False)
         return True
     except Exception:
         return False

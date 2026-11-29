@@ -260,4 +260,5 @@ iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:n
 .lp-hero{padding:18px 18px !important}
 .lp-hero h1{font-size:1.25rem !important}
 .lp-steps{padding:16px 16px !important}
+.lp-hero,.lp-steps,.lp-st{animation:none !important}
 }

@@ -247,11 +247,12 @@ if page == "Upload new file" or not s["has_data"]:
                 st.rerun()
     if up is None and not s["has_data"]:
         import streamlit.components.v1 as _components
-        # welcome screen must fit one screen: the picture shrinks with the window height, no page scrollbar
-        st.markdown("<style>[data-testid=stMain] iframe{height:clamp(190px,calc(100vh - 430px),330px) !important}"
-                    "[data-testid=stMain] .block-container{padding-bottom:0 !important}"
-                    "[data-testid=stMain],[data-testid=stAppViewContainer]{overflow-y:hidden !important}</style>", unsafe_allow_html=True)
-        _components.html(DEMO_HTML, height=DEMO_HEIGHT)
+        if not design_view._is_phone():
+            # welcome screen must fit one screen: the picture shrinks with the window height, no page scrollbar
+            st.markdown("<style>[data-testid=stMain] iframe{height:clamp(190px,calc(100vh - 430px),330px) !important}"
+                        "[data-testid=stMain] .block-container{padding-bottom:0 !important}"
+                        "[data-testid=stMain],[data-testid=stAppViewContainer]{overflow-y:hidden !important}</style>", unsafe_allow_html=True)
+            _components.html(DEMO_HTML, height=DEMO_HEIGHT)
     if up is not None:
         raw_bytes = up.getvalue()
         try:

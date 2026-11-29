@@ -25,6 +25,11 @@ INTRO_HTML = (
     "#ssi .tx div{font:700 92px/92px Poppins,Inter,sans-serif;letter-spacing:-.02em;color:#141a45}"
     "#ssi .tx i{display:inline-block;font-style:normal;opacity:0;animation:ssl .5s ease forwards}"
     "@keyframes ssl{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}"
+    "@media (max-width:760px){"
+    "#ssi .eqg{gap:7px}#ssi .eqg b{width:10px}#ssi .eqg b.c{width:14px}"
+    "#ssi .lock{flex-direction:column;gap:14px}#ssi .lock svg{width:130px;height:130px}"
+    "#ssi .tx{animation-name:sstxm}@keyframes sstxm{to{max-width:320px}}"
+    "#ssi .tx div{font-size:52px;line-height:54px;text-align:center}}"
     "</style>"
     '<div id="ssi"><div class="eqg">' + _BARS + "</div>"
     '<div class="lock"><svg viewBox="30 25 240 250"><defs>'
