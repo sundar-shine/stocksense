@@ -133,15 +133,8 @@ with st.sidebar:
                     'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg></div>'
                     '<div><b>No file loaded</b><small>Upload one to begin</small></div></div>', unsafe_allow_html=True)
     st.markdown('<div class="ss-lb">Options</div>', unsafe_allow_html=True)
-    try:
-        _c1, _c2 = st.columns([5, 1], vertical_alignment="center")
-    except TypeError:
-        _c1, _c2 = st.columns([5, 1])
-    _c1.markdown('<div class="ss-ctext">Classic table view</div>', unsafe_allow_html=True)
-    if design_view._is_phone():   # phone: the sidebar is closed, so the switch lives on the page itself (just under the tabs)
-        classic = bool(st.session_state.get("classic_toggle", False))
-    else:
-        classic = _c2.toggle("Classic table view", value=False, label_visibility="collapsed", key="classic_toggle")
+    classic = False   # the plain-table view is switched off for now (shown as "Soon")
+    st.markdown('<div class="ss-row">Classic table view<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
     st.markdown('<div class="ss-row">Multiple files<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
     if s["has_data"]:
         try:
@@ -150,7 +143,7 @@ with st.sidebar:
             _zone = st.container()
         with _zone:
             if not st.session_state.get("confirm_remove"):
-                if st.button("🗑 Remove this file", key="remove_btn"):
+                if st.button("Remove this file", key="remove_btn"):
                     st.session_state["confirm_remove"] = True
                     st.rerun()
             else:
@@ -178,8 +171,6 @@ if s["has_data"]:
     else:
         page = st.radio("Go to", _NAV, horizontal=True, label_visibility="collapsed", key="nav")
     st.session_state["nav_last"] = page
-    if design_view._is_phone():
-        st.toggle("Classic table view (plain tables)", key="classic_toggle")
 else:
     page = "Upload new file"   # no file yet: show only the welcome screen, tabs appear after the upload
 

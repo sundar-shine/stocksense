@@ -271,6 +271,7 @@ iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:n
 [data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container],[data-testid=stIFrame],[data-testid=stCustomComponentV1]):has(> iframe),
 [data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container]):has(iframe){min-height:0 !important}
 [data-testid=stMain] [data-testid=stButtonGroup]{flex-wrap:wrap;gap:6px}
+[data-testid=stMain] [data-testid=stExpander]{position:relative;z-index:3;margin-top:14px}
 }
 
 /* ---- Premium loader: soft shimmering card with a moving bar; the old page fades away instead of ghosting ---- */
