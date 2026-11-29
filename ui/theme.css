@@ -253,3 +253,11 @@ div:has(> iframe[srcdoc*='const PG="overview"']),[data-testid=stElementContainer
 [class*="viewerBadge"],[class*="ViewerBadge"],[data-testid="appCreatorAvatar"],[data-testid="stAppViewerBadge"],
 [class*="profileContainer"],[class*="profilePreview"],a[href*="streamlit.io/cloud"],a[href*="share.streamlit.io/user"],
 iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:none !important;visibility:hidden !important}
+
+/* ---- Phone: welcome screen stacks into one column ---- */
+@media (max-width:760px){
+.lp{grid-template-columns:minmax(0,1fr) !important}
+.lp-hero{padding:18px 18px !important}
+.lp-hero h1{font-size:1.25rem !important}
+.lp-steps{padding:16px 16px !important}
+}

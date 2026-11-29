@@ -12,7 +12,7 @@ LANDING_HTML = (
     '<p>Works with any company file. Column names can be anything, we match them for you.</p>'
     '<div class="lp-chips"><span>Sales only</span><span>Sales + stock</span><span>Many sheets in one Excel</span><span>.xlsx · .csv</span></div></div>'
     '<div class="lp-steps"><h3>How it works</h3>'
-    '<div class="lp-st"><i>1</i><div><b>Upload your file</b><small>One file at a time. Nothing leaves your computer.</small></div></div>'
+    '<div class="lp-st"><i>1</i><div><b>Upload your file</b><small>One file at a time. Your file is used only to build your dashboard.</small></div></div>'
     '<div class="lp-st"><i>2</i><div><b>We match the columns</b><small>You can change any match before loading.</small></div></div>'
     '<div class="lp-st"><i>3</i><div><b>Open your dashboard</b><small>Pick any product to see its graph and forecast.</small></div></div></div></div>'
 )
