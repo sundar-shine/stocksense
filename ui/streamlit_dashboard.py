@@ -165,6 +165,8 @@ with st.sidebar:
                     st.session_state["confirm_remove"] = False
                     st.rerun()
 
+st.markdown(f"<div style='font:600 10px Inter,sans-serif;color:#7a8a7e;text-align:right;margin:-6px 0 2px'>build r6 · {'phone' if design_view._is_phone() else 'desktop'} view</div>", unsafe_allow_html=True)
+
 # top navigation (same pages, same names)
 if s["has_data"]:
     _NAV = ["Overview", "Products", "Orders", "Alerts", "Ask the assistant", "Upload new file"]
@@ -284,8 +286,10 @@ if page == "Upload new file" or not s["has_data"]:
             if all_sheets:
                 st.caption(f"This workbook has {len(p['sheets'])} sheets: " + ", ".join(p["sheets"]) +
                            ". All of them are loaded in one go (sales first, then stock, products and shops).")
-                if st.button("Load all sheets & show dashboard", type="primary"):
-                    finish(load_all_sheets(raw_bytes, up.name, p["sheets"]))
+                if st.button("Load all sheets & show dashboard", type="primary", use_container_width=True):
+                    with st.spinner("Loading your file… this takes a few seconds"):
+                        _m = load_all_sheets(raw_bytes, up.name, p["sheets"])
+                    finish(_m)
             else:
                 _k0 = ALL_KINDS.index(p["dataset"]) if p["dataset"] in ALL_KINDS else 1
                 _need = bool(_preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
@@ -306,8 +310,10 @@ if page == "Upload new file" or not s["has_data"]:
                 with _go:
                     st.caption(f"{p['rows']:,} rows found" + (f" (column names on row {p['header_row']})" if (p['header_row'] or 1) > 1 else "")
                                + ("" if p["missing"] else " · all important columns matched"))
-                    if st.button("Load & show dashboard", type="primary"):
-                        finish(report_messages(ws.load(raw_bytes, up.name, kind, mapping, sheet)))
+                    if st.button("Load & show dashboard", type="primary", use_container_width=True):
+                        with st.spinner("Loading your file… this takes a few seconds"):
+                            _m = report_messages(ws.load(raw_bytes, up.name, kind, mapping, sheet))
+                        finish(_m)
         except IngestionError as e:
             st.error(str(e))
         except Exception as e:  # database / unexpected problem: show it plainly instead of a crash page
