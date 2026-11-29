@@ -207,6 +207,11 @@ def load_all_sheets(raw_bytes, name, sheets):
     return msgs
 
 
+@st.cache_data(show_spinner=False, max_entries=8)
+def _preview(raw, name, sheet, kind):
+    return ws.preview(raw, name, sheet, kind)
+
+
 def finish(msgs):
     """Remember the messages, refresh the saved dashboard data and reload the page so the sidebar shows the new file."""
     st.session_state["load_msgs"] = msgs
@@ -258,14 +263,14 @@ if page == "Upload new file" or not s["has_data"]:
         try:
             sheet = None
             all_sheets = False
-            p = ws.preview(raw_bytes, up.name)
+            p = _preview(raw_bytes, up.name, None, None)
             if len(p["sheets"]) > 1:
                 ALL = "All sheets together (recommended)"
                 chosen = st.selectbox("Sheet", [ALL] + p["sheets"])
                 all_sheets = chosen == ALL
                 if not all_sheets:
                     sheet = chosen
-                    p = ws.preview(raw_bytes, up.name, sheet)
+                    p = _preview(raw_bytes, up.name, sheet, None)
             if all_sheets:
                 st.caption(f"This workbook has {len(p['sheets'])} sheets: " + ", ".join(p["sheets"]) +
                            ". All of them are loaded in one go (sales first, then stock, products and shops).")
@@ -273,11 +278,11 @@ if page == "Upload new file" or not s["has_data"]:
                     finish(load_all_sheets(raw_bytes, up.name, p["sheets"]))
             else:
                 _k0 = ALL_KINDS.index(p["dataset"]) if p["dataset"] in ALL_KINDS else 1
-                _need = bool(ws.preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
+                _need = bool(_preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
                 _go = st.container()   # the Load button is shown on top; the column matches stay tucked away unless something is missing
                 with st.expander("Check or change how your columns are matched", expanded=_need):
                     kind = st.selectbox("This file is a", ALL_KINDS, index=_k0, format_func=lambda k: KIND[k])
-                    p = ws.preview(raw_bytes, up.name, sheet, kind)
+                    p = _preview(raw_bytes, up.name, sheet, kind)
                     if p["missing"]:
                         st.warning("Still needed from your file: " + ", ".join(p["missing"]))
                     mapping = {}
@@ -362,11 +367,11 @@ design_ok = False
 if not classic and page in ("Overview", "Products", "Orders", "Alerts"):
     try:
         if page == "Overview":   # the picture is exactly as tall as its content, so the settings tab sits right under the tiles
-            st.markdown("<style>"
+            st.markdown("<style>@media (min-width:761px){"
                         "[data-testid=stMain] iframe{aspect-ratio:1560/1016 !important;height:auto !important;min-height:0 !important;max-height:1030px !important;width:100% !important}"
                         "[data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container],[data-testid=stIFrame],[data-testid=stCustomComponentV1]):has(> iframe),"
                         "[data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container]):has(iframe){height:auto !important;min-height:0 !important}"
-                        "</style>", unsafe_allow_html=True)
+                        "}</style>", unsafe_allow_html=True)
         design_ok = design_view.show(page.lower(), _design_data(_sig(), shop, days, s["files"][0]["file"] if s["files"] else "your file", eng))
     except Exception:
         design_ok = False

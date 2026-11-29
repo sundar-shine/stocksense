@@ -186,7 +186,7 @@ const SC={"Order now":"#e0684c","Order soon":"#f0b400","OK":"#18c26b","Overstock
 function fitOLD(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=$("#stage");st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1920*s)/2+"px";st.style.top=(innerHeight-1080*s)/2+"px"}
 function fit(){const mob=innerWidth<760;document.documentElement.classList.toggle("mob",mob);document.body.classList.toggle("mob",mob);if(mob){const st=$("#stage");st.style.transform="none";return}const s=Math.min(1,innerWidth/1560,innerHeight/1016);const st=$("#stage");st.style.transform=`scale(${s})`;st.style.left=Math.max(0,(innerWidth-1560*s)/2)+"px";st.style.top="0px"}
 addEventListener("resize",fit);fit();
-function syncH(){if(!document.body.classList.contains("mob"))return;try{const h=Math.ceil(document.body.getBoundingClientRect().height)+6;const fe=window.frameElement;if(fe&&Math.abs(fe.offsetHeight-h)>2)fe.style.height=h+"px"}catch(e){}}
+function syncH(){if(!document.body.classList.contains("mob"))return;try{const h=Math.ceil(document.body.getBoundingClientRect().height)+6;const fe=window.frameElement;if(fe&&h>300&&Math.abs(fe.offsetHeight-h)>2)fe.style.setProperty("height",h+"px","important")}catch(e){}}
 try{new ResizeObserver(syncH).observe(document.body)}catch(e){}
 addEventListener("load",syncH);setInterval(syncH,700);
 addEventListener("error",e=>{$("#err").style.display="flex";$("#em").textContent=e.message||""});

@@ -246,8 +246,10 @@ html body [data-testid=stSidebar] .st-key-rm_zone button[kind=secondary],html bo
 html body [data-testid=stSidebar] .st-key-rm_zone:has([data-testid=stAlert]),html body [data-testid=stSidebar] [data-testid=stElementContainer]:has(> .st-key-rm_zone):has([data-testid=stAlert]),html body [data-testid=stSidebar] [data-testid=stLayoutWrapper]:has(> .st-key-rm_zone):has([data-testid=stAlert]){padding-top:12px !important;padding-bottom:18px !important}
 
 /* ---- Overview picture: as tall as its content, so the settings tab sits right under the tiles ---- */
+@media (min-width:761px){
 iframe[srcdoc*='const PG="overview"']{aspect-ratio:1560/1016 !important;height:auto !important;min-height:0 !important;max-height:1030px !important;width:100% !important}
 div:has(> iframe[srcdoc*='const PG="overview"']),[data-testid=stElementContainer]:has(iframe[srcdoc*='const PG="overview"']),[data-testid=element-container]:has(iframe[srcdoc*='const PG="overview"']){height:auto !important;min-height:0 !important}
+}
 
 /* ---- Hosted app: hide Streamlit's corner badges and the owner profile picture (bottom right) ---- */
 [class*="viewerBadge"],[class*="ViewerBadge"],[data-testid="appCreatorAvatar"],[data-testid="stAppViewerBadge"],
@@ -272,3 +274,21 @@ iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:n
 [data-testid=stMain] [data-testid=stRadio] label:hover{transform:none !important}
 [data-testid=stMain] .block-container{padding-left:14px !important;padding-right:14px !important;padding-top:2.2rem !important}
 }
+
+/* ---- Phone nav: hide the radio dots whatever the markup is ---- */
+@media (max-width:760px){
+[data-testid=stMain] [data-testid=stRadio] label>*:not(:has(p)),[data-testid=stMain] [data-testid=stRadio] label div:empty,
+[data-testid=stMain] [data-testid=stRadio] label svg,[data-testid=stMain] [data-testid=stRadio] label input{display:none !important}
+[data-testid=stMain] [data-testid=stRadio] label>div:has(p){width:100%;display:flex;justify-content:center}
+[data-testid=stMain] [data-testid=stRadio] label{display:flex !important;align-items:center !important}
+}
+
+/* ---- Premium loader: soft shimmering card with a moving bar; the old page fades away instead of ghosting ---- */
+[data-testid=stSpinner]{position:relative;overflow:hidden;display:flex !important;align-items:center;gap:12px;margin:10px 0 !important;padding:16px 20px !important;border-radius:20px;
+background:linear-gradient(110deg,#f6faf1 30%,#e6f1d6 50%,#f6faf1 70%);background-size:220% 100%;animation:ssShimmer 1.6s linear infinite;
+border:1px solid #d5e3c6;box-shadow:0 10px 30px rgba(47,74,60,.10)}
+[data-testid=stSpinner] p,[data-testid=stSpinner] div{color:#2f4a3c !important;font-weight:700 !important}
+[data-testid=stSpinner]:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;border-radius:3px;background:linear-gradient(90deg,#7fc241,#2f4a3c);animation:ssBar 1.3s ease-in-out infinite}
+@keyframes ssShimmer{to{background-position:-220% 0}}
+@keyframes ssBar{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+[data-testid=stMain] [data-stale="true"]{opacity:.18 !important;transition:opacity .25s ease !important}
