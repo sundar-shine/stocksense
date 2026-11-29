@@ -138,7 +138,10 @@ with st.sidebar:
     except TypeError:
         _c1, _c2 = st.columns([5, 1])
     _c1.markdown('<div class="ss-ctext">Classic table view</div>', unsafe_allow_html=True)
-    classic = _c2.toggle("Classic table view", value=False, label_visibility="collapsed", key="classic_toggle")
+    if design_view._is_phone():   # phone: the sidebar is closed, so the switch lives on the page itself (just under the tabs)
+        classic = bool(st.session_state.get("classic_toggle", False))
+    else:
+        classic = _c2.toggle("Classic table view", value=False, label_visibility="collapsed", key="classic_toggle")
     st.markdown('<div class="ss-row">Multiple files<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
     if s["has_data"]:
         try:
@@ -165,7 +168,6 @@ with st.sidebar:
                     st.session_state["confirm_remove"] = False
                     st.rerun()
 
-st.markdown(f"<div style='font:600 10px Inter,sans-serif;color:#7a8a7e;text-align:right;margin:-6px 0 2px'>build r6 · {'phone' if design_view._is_phone() else 'desktop'} view</div>", unsafe_allow_html=True)
 
 # top navigation (same pages, same names)
 if s["has_data"]:
@@ -176,6 +178,8 @@ if s["has_data"]:
     else:
         page = st.radio("Go to", _NAV, horizontal=True, label_visibility="collapsed", key="nav")
     st.session_state["nav_last"] = page
+    if design_view._is_phone():
+        st.toggle("Classic table view (plain tables)", key="classic_toggle")
 else:
     page = "Upload new file"   # no file yet: show only the welcome screen, tabs appear after the upload
 
