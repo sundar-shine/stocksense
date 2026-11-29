@@ -167,8 +167,13 @@ with st.sidebar:
 
 # top navigation (same pages, same names)
 if s["has_data"]:
-    page = st.radio("Go to", ["Overview", "Products", "Orders", "Alerts", "Ask the assistant", "Upload new file"],
-                    horizontal=True, label_visibility="collapsed", key="nav")
+    _NAV = ["Overview", "Products", "Orders", "Alerts", "Ask the assistant", "Upload new file"]
+    if design_view._is_phone() and hasattr(st, "pills"):   # phone: tappable chips (no radio dots, wraps nicely)
+        page = st.pills("Go to", _NAV, selection_mode="single", default="Overview", label_visibility="collapsed", key="nav") \
+            or st.session_state.get("nav_last", "Overview")
+    else:
+        page = st.radio("Go to", _NAV, horizontal=True, label_visibility="collapsed", key="nav")
+    st.session_state["nav_last"] = page
 else:
     page = "Upload new file"   # no file yet: show only the welcome screen, tabs appear after the upload
 
@@ -252,7 +257,12 @@ if page == "Upload new file" or not s["has_data"]:
                 st.rerun()
     if up is None and not s["has_data"]:
         import streamlit.components.v1 as _components
-        if not design_view._is_phone():
+        if design_view._is_phone():   # phone: the bazaar video as a wide strip under the upload box; the page scrolls normally
+            _ph = ("html,body{height:auto !important;overflow:hidden !important}.card{width:auto !important;height:auto !important;"
+                   "aspect-ratio:1260/330;margin:4px 0 !important;border-radius:20px !important}"
+                   ".bz{position:static !important;display:block;width:100% !important;height:100% !important;object-fit:contain !important}")
+            _components.html(DEMO_HTML.replace("</style>", _ph + "</style>", 1), height=112)   # whole picture, same as the website, no zoom
+        else:
             # welcome screen must fit one screen: the picture shrinks with the window height, no page scrollbar
             st.markdown("<style>[data-testid=stMain] iframe{height:clamp(190px,calc(100vh - 430px),330px) !important}"
                         "[data-testid=stMain] .block-container{padding-bottom:0 !important}"
@@ -453,6 +463,17 @@ elif page == "Products":
         product_panel(rows.iloc[sel[0]]["sku"])
 
 elif page == "Orders":
+    if design_ok and design_view._is_phone():   # phone: the designed page already shows the list; keep only the download buttons
+        _rows = eng.order_list() if eng.has_stock else []
+        if _rows:
+            _df = pd.DataFrame(_rows)
+            _df["Why"] = _df["status"].map(STATUS_NOTE)
+            _out = _df[["name", "category", "stock", "per_day", "cover_days", "tomorrow", "next7", "order", "status", "Why"]].rename(columns={
+                "name": "Product", "category": "Category", "stock": "Stock now", "per_day": "Sells per day", "cover_days": "Days of stock",
+                "tomorrow": "Expected tomorrow", "next7": "Next 7 days", "order": "Order quantity", "status": "Status"}).dropna(axis=1, how="all")
+            _out["Expected tomorrow"] = _out["Expected tomorrow"].round(0).astype(int)
+            download_buttons(_out, "order_list_all_shops", "ord_all")
+        st.stop()
     if design_ok:
         st.subheader("Full order list and download")
     else:

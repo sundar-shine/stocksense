@@ -265,22 +265,12 @@ iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:n
 .lp-hero,.lp-steps,.lp-st{animation:none !important}
 }
 
-/* ---- Phone: top navigation becomes a tidy 3 x 2 grid (no radio dots), tighter page ---- */
+/* ---- Phone: page fits the screen; designed pages take exactly their own height (no blank space under them) ---- */
 @media (max-width:760px){
-[data-testid=stMain] [data-testid=stRadio] [role=radiogroup]{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;padding:6px !important;border-radius:20px !important;margin-bottom:10px !important}
-[data-testid=stMain] [data-testid=stRadio] label{padding:9px 4px !important;border-radius:14px !important;justify-content:center !important;text-align:center !important;min-width:0 !important}
-[data-testid=stMain] [data-testid=stRadio] label>div:has(~div),[data-testid=stMain] [data-testid=stRadio] label>input{display:none !important}
-[data-testid=stMain] [data-testid=stRadio] label p{font-size:13px !important;line-height:1.15 !important;text-align:center !important;white-space:normal !important}
-[data-testid=stMain] [data-testid=stRadio] label:hover{transform:none !important}
-[data-testid=stMain] .block-container{padding-left:14px !important;padding-right:14px !important;padding-top:2.2rem !important}
-}
-
-/* ---- Phone nav: hide the radio dots whatever the markup is ---- */
-@media (max-width:760px){
-[data-testid=stMain] [data-testid=stRadio] label>*:not(:has(p)),[data-testid=stMain] [data-testid=stRadio] label div:empty,
-[data-testid=stMain] [data-testid=stRadio] label svg,[data-testid=stMain] [data-testid=stRadio] label input{display:none !important}
-[data-testid=stMain] [data-testid=stRadio] label>div:has(p){width:100%;display:flex;justify-content:center}
-[data-testid=stMain] [data-testid=stRadio] label{display:flex !important;align-items:center !important}
+[data-testid=stMain] .block-container{padding:2.2rem 14px 1.5rem 14px !important}
+[data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container],[data-testid=stIFrame],[data-testid=stCustomComponentV1]):has(> iframe),
+[data-testid=stMain] :is([data-testid=stElementContainer],[data-testid=element-container]):has(iframe){min-height:0 !important}
+[data-testid=stMain] [data-testid=stButtonGroup]{flex-wrap:wrap;gap:6px}
 }
 
 /* ---- Premium loader: soft shimmering card with a moving bar; the old page fades away instead of ghosting ---- */
