@@ -272,24 +272,27 @@ if page == "Upload new file" or not s["has_data"]:
                 if st.button("Load all sheets & show dashboard", type="primary"):
                     finish(load_all_sheets(raw_bytes, up.name, p["sheets"]))
             else:
-                kind = st.selectbox("This file is a", ALL_KINDS, index=ALL_KINDS.index(p["dataset"]) if p["dataset"] in ALL_KINDS else 1,
-                                    format_func=lambda k: KIND[k])
-                p = ws.preview(raw_bytes, up.name, sheet, kind)
-                st.caption(f"{p['rows']:,} rows found" + (f" (column names on row {p['header_row']})" if (p['header_row'] or 1) > 1 else ""))
-                if p["missing"]:
-                    st.warning("Still needed from your file: " + ", ".join(p["missing"]))
-                else:
-                    st.success("All important columns found. You can change any match below.")
-                mapping = {}
-                opts = ["— not in my file —"] + p["columns"]
-                for f in p["fields_by_kind"][kind]:
-                    cur = p["mapping"].get(f)
-                    choice = st.selectbox(LABEL.get(f, f), opts, index=opts.index(cur) if cur in opts else 0, key=f"map_{f}")
-                    if choice != opts[0]:
-                        mapping[f] = choice
-                st.dataframe(pd.DataFrame(p["sample"]), hide_index=True)
-                if st.button("Load & show dashboard", type="primary"):
-                    finish(report_messages(ws.load(raw_bytes, up.name, kind, mapping, sheet)))
+                _k0 = ALL_KINDS.index(p["dataset"]) if p["dataset"] in ALL_KINDS else 1
+                _need = bool(ws.preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
+                _go = st.container()   # the Load button is shown on top; the column matches stay tucked away unless something is missing
+                with st.expander("Check or change how your columns are matched", expanded=_need):
+                    kind = st.selectbox("This file is a", ALL_KINDS, index=_k0, format_func=lambda k: KIND[k])
+                    p = ws.preview(raw_bytes, up.name, sheet, kind)
+                    if p["missing"]:
+                        st.warning("Still needed from your file: " + ", ".join(p["missing"]))
+                    mapping = {}
+                    opts = ["— not in my file —"] + p["columns"]
+                    for f in p["fields_by_kind"][kind]:
+                        cur = p["mapping"].get(f)
+                        choice = st.selectbox(LABEL.get(f, f), opts, index=opts.index(cur) if cur in opts else 0, key=f"map_{f}")
+                        if choice != opts[0]:
+                            mapping[f] = choice
+                    st.dataframe(pd.DataFrame(p["sample"]), hide_index=True)
+                with _go:
+                    st.caption(f"{p['rows']:,} rows found" + (f" (column names on row {p['header_row']})" if (p['header_row'] or 1) > 1 else "")
+                               + ("" if p["missing"] else " · all important columns matched"))
+                    if st.button("Load & show dashboard", type="primary"):
+                        finish(report_messages(ws.load(raw_bytes, up.name, kind, mapping, sheet)))
         except IngestionError as e:
             st.error(str(e))
         except Exception as e:  # database / unexpected problem: show it plainly instead of a crash page

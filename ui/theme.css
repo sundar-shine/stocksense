@@ -262,3 +262,13 @@ iframe[title*="streamlit_badge"],footer,[data-testid="stStatusWidget"]{display:n
 .lp-steps{padding:16px 16px !important}
 .lp-hero,.lp-steps,.lp-st{animation:none !important}
 }
+
+/* ---- Phone: top navigation becomes a tidy 3 x 2 grid (no radio dots), tighter page ---- */
+@media (max-width:760px){
+[data-testid=stMain] [data-testid=stRadio] [role=radiogroup]{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;padding:6px !important;border-radius:20px !important;margin-bottom:10px !important}
+[data-testid=stMain] [data-testid=stRadio] label{padding:9px 4px !important;border-radius:14px !important;justify-content:center !important;text-align:center !important;min-width:0 !important}
+[data-testid=stMain] [data-testid=stRadio] label>div:has(~div),[data-testid=stMain] [data-testid=stRadio] label>input{display:none !important}
+[data-testid=stMain] [data-testid=stRadio] label p{font-size:13px !important;line-height:1.15 !important;text-align:center !important;white-space:normal !important}
+[data-testid=stMain] [data-testid=stRadio] label:hover{transform:none !important}
+[data-testid=stMain] .block-container{padding-left:14px !important;padding-right:14px !important;padding-top:2.2rem !important}
+}
