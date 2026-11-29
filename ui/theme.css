@@ -283,3 +283,6 @@ border:1px solid #d5e3c6;box-shadow:0 10px 30px rgba(47,74,60,.10)}
 @keyframes ssShimmer{to{background-position:-220% 0}}
 @keyframes ssBar{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
 [data-testid=stMain] [data-stale="true"]{opacity:.18 !important;transition:opacity .25s ease !important}
+
+/* sidebar: a clear gap between the two option rows */
+html body [data-testid=stSidebar] .ss-row + .ss-row{margin-top:14px !important}

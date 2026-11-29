@@ -134,8 +134,8 @@ with st.sidebar:
                     '<div><b>No file loaded</b><small>Upload one to begin</small></div></div>', unsafe_allow_html=True)
     st.markdown('<div class="ss-lb">Options</div>', unsafe_allow_html=True)
     classic = False   # the plain-table view is switched off for now (shown as "Soon")
-    st.markdown('<div class="ss-row">Classic table view<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
-    st.markdown('<div class="ss-row">Multiple files<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="ss-row">Classic table view<span class="ss-soon">Soon</span></div>'
+                '<div class="ss-row">Multiple files<span class="ss-soon">Soon</span></div>', unsafe_allow_html=True)
     if s["has_data"]:
         try:
             _zone = st.container(key="rm_zone")   # sits at the bottom of the sidebar (see theme.css)
@@ -270,7 +270,8 @@ if page == "Upload new file" or not s["has_data"]:
         try:
             sheet = None
             all_sheets = False
-            p = _preview(raw_bytes, up.name, None, None)
+            with st.spinner("Reading your file and matching the columns…"):
+                p = _preview(raw_bytes, up.name, None, None)
             if len(p["sheets"]) > 1:
                 ALL = "All sheets together (recommended)"
                 chosen = st.selectbox("Sheet", [ALL] + p["sheets"])
@@ -287,7 +288,8 @@ if page == "Upload new file" or not s["has_data"]:
                     finish(_m)
             else:
                 _k0 = ALL_KINDS.index(p["dataset"]) if p["dataset"] in ALL_KINDS else 1
-                _need = bool(_preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
+                with st.spinner("Reading your file and matching the columns…"):
+                    _need = bool(_preview(raw_bytes, up.name, sheet, ALL_KINDS[_k0])["missing"])
                 _go = st.container()   # the Load button is shown on top; the column matches stay tucked away unless something is missing
                 with st.expander("Check or change how your columns are matched", expanded=_need):
                     kind = st.selectbox("This file is a", ALL_KINDS, index=_k0, format_func=lambda k: KIND[k])
