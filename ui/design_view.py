@@ -55,6 +55,16 @@ def html_for(page, data):
     return _HTML.read_text(encoding="utf-8").replace("__DATA__", blob).replace("__PAGE__", page)
 
 
+def _is_phone():
+    """True when the visitor is on a phone (looks at the browser's User-Agent). Any failure -> False (desktop layout)."""
+    try:
+        import streamlit as st
+        ua = str(st.context.headers.get("User-Agent", "")).lower()
+        return any(k in ua for k in ("android", "iphone", "ipod", "mobile"))
+    except Exception:
+        return False
+
+
 def show(page, data, height=None):
     """Draw the page from already-built data. Returns True when shown, False when the caller should use the classic tables."""
     try:
@@ -63,7 +73,10 @@ def show(page, data, height=None):
             return False
         if height is None:   # Overview is shorter than the other pages, so its picture is shorter too (no big empty gap before the settings tab)
             height = 660 if page == "overview" else 1030
-        components.html(html_for(page, data), height=height, scrolling=False)
+        phone = _is_phone()
+        if phone:   # phone: a normal-height window, the page scrolls inside it
+            height = 760
+        components.html(html_for(page, data), height=height, scrolling=phone)
         return True
     except Exception:
         return False
